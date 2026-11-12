@@ -233,6 +233,16 @@ for filename, route, kind in [('index.html', '', 'WebPage'), ('servicos.html', '
     path.write_text(html, encoding='utf-8')
 
 routes = ['', 'servicos', slug, couture_slug, festa_slug, custom_slug, 'sobre', 'blog', 'privacidade', 'formulario', 'links']
+articles = json.loads((dist / 'content/blog.json').read_text(encoding='utf-8'))['articles']
+if any(article.get('source') for article in articles):
+    from render_articles import render_articles
+    render_articles(base)
+for article in articles:
+    if not (dist / article['href']).is_file():
+        raise ValueError('Missing article file: ' + article['href'])
+    route = article['href'].removesuffix('.html')
+    if route not in routes:
+        routes.append(route)
 (dist / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + escape(base + route) + '</loc></url>\n' for route in routes) + '</urlset>\n', encoding='utf-8')
 (dist / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n', encoding='utf-8')
 

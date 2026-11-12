@@ -1,3 +1,19 @@
 {
-  "articles": []
+  "articles": [
+    {
+      "title": "Roupa sob medida: como funciona do croqui às provas",
+      "seoTitle": "Roupa sob medida: como funciona do croqui às provas",
+      "description": "Entenda como funciona a roupa sob medida, do croqui às provas. Veja como escolher tecidos, preparar o atendimento e combinar os detalhes da sua criação.",
+      "excerpt": "Da primeira conversa às provas: entenda as etapas da criação e saiba o que combinar antes de encomendar sua peça.",
+      "category": "sob-medida",
+      "categoryLabel": "Sob medida",
+      "href": "roupa-sob-medida-como-funciona.html",
+      "source": "content/artigos/roupa-sob-medida-como-funciona.md",
+      "image": "assets/festas/modelagem-para-marcas-urbano-junior.webp",
+      "imageAlt": "Desenvolvimento de vestido azul no manequim com consulta ao croqui, no acervo de Urbano Junior",
+      "width": 1024,
+      "height": 1536,
+      "date": "2026-11-12"
+    }
+  ]
 }
