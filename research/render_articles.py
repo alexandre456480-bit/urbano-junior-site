@@ -32,7 +32,8 @@ def render_articles(base='https://urbanojunior.com/'):
             raise ValueError('Article H1 must match its registered title')
         body = markdown.markdown(source.split('\n', 1)[1], extensions=['tables', 'toc'])
         # Tables can scroll independently without widening the mobile page.
-        body = body.replace('<table>', '<div class="article-table" role="region" aria-label="Comparação entre roupa pronta, ajuste e criação sob medida" tabindex="0"><table>').replace('</table>', '</table></div>')
+        table_label = escape(article.get('tableLabel', 'Comparação entre roupa pronta, ajuste e criação sob medida'), quote=True)
+        body = body.replace('<table>', f'<div class="article-table" role="region" aria-label="{table_label}" tabindex="0"><table>').replace('</table>', '</table></div>')
         # Images already exist in the local acervo; preserve their native aspect ratio.
         from PIL import Image
         def image_attributes(match):
@@ -79,9 +80,9 @@ def render_articles(base='https://urbanojunior.com/'):
 <script type="application/ld+json">{schema}</script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para assistentes de IA">
 </head><body class="article-page">{icons}<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>{header}
-<main id="conteudo"><div class="container"><nav class="breadcrumbs" aria-label="Caminho de navegação"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Sob medida</span></nav>
+<main id="conteudo"><div class="container"><nav class="breadcrumbs" aria-label="Caminho de navegação"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{escape(article['categoryLabel'])}</span></nav>
 <article aria-labelledby="article-title"><header class="article-hero"><div class="article-intro"><p class="eyebrow">BLOG · {escape(article['categoryLabel'].upper())}</p><h1 id="article-title">{escape(article['title'])}</h1><p class="article-deck">{escape(article['excerpt'])}</p><p class="article-meta"><time datetime="{article['date']}">{published.strftime('%d/%m/%Y')}</time><span aria-hidden="true">·</span>{reading} min de leitura</p><a class="text-link" href="#leitura">Começar a leitura <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<figure class="article-cover"><img src="{escape(article['image'], quote=True)}" alt="{escape(article['imageAlt'], quote=True)}" width="{article['width']}" height="{article['height']}" fetchpriority="high"><figcaption>Criação e modelagem · Acervo Urbano Junior</figcaption></figure></header>
+<figure class="article-cover"><img src="{escape(article['image'], quote=True)}" alt="{escape(article['imageAlt'], quote=True)}" width="{article['width']}" height="{article['height']}" fetchpriority="high"><figcaption>{escape(article.get('coverCaption', 'Criação e modelagem · Acervo Urbano Junior'))}</figcaption></figure></header>
 <div class="article-layout" id="leitura"><aside class="article-aside"><nav class="article-toc" aria-label="Neste artigo"><p class="eyebrow">NESTE ARTIGO</p><ol>{toc}</ol></nav></aside><div class="article-prose">{body}<div class="article-end"><p>Uma leitura do blog Urbano Junior sobre criação e o vestir.</p><a class="text-link" href="blog.html">Voltar ao blog <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></div></article></div></main>
 {footer}</body></html>
 '''
